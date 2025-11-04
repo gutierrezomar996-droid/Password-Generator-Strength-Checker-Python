@@ -20,7 +20,7 @@ def generate_password(length=12, use_uppercase= True, use_numbers= True, use_sym
 
     password = ''.join(random.choice(characters) for i in range(length))
     return password
-
+      
 
 def check_password_strength(password):
     length = len(password)
@@ -37,20 +37,33 @@ def check_password_strength(password):
         return "Medium Password"
     else:
         return "Weak Password"
+    
 
 # Main program
 def main():
+    
     print("--- Password Generator & Strength Checker ---")
-    length = int(input("Enter password length: "))
-    use_uppercase = input("Include uppercase letters? (yes or no): ").lower() == 'yes'
-    use_numbers = input("Include numbers? (yes or no): ").lower() == 'yes'
-    use_symbols = input("Include symbols? (yes or no): ").lower() == 'yes'
+    choice = input("Would you like to create your own password (yes or no)? ").lower()
+    if choice == "yes" or choice == "y":
+        own_password = input("Enter your own password: ")
+        
+        strength = check_password_strength(own_password)
+        print(f"\nYour Password: {own_password}")
+        print(f"Password Strength: {strength}")
+       
+    else:
+        print("-- Generate Password--")
+        length = int(input("Enter password length: "))
+        use_uppercase = input("Include uppercase letters? (yes or no): ").lower() == 'yes'
+        use_numbers = input("Include numbers? (yes or no): ").lower() == 'yes'
+        use_symbols = input("Include symbols? (yes or no): ").lower() == 'yes'
+        
+        password = generate_password(length, use_uppercase, use_numbers, use_symbols)
+        strength = check_password_strength(password)
 
-    password = generate_password(length, use_uppercase, use_numbers, use_symbols)
-    strength = check_password_strength(password)
 
-    print(f"\nGenerated Password: {password}")
-    print(f"Password Strength: {strength}")
+        print(f"\nGenerated Password: {password}")
+        print(f"Password Strength: {strength}")
 
 
 main()
